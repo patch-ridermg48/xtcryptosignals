@@ -7,13 +7,20 @@ __email__ = "pjmlantunes@gmail.com"
 
 
 import requests
-from flask import Blueprint
+from flask import (
+    Blueprint,
+    current_app,
+)
 
 
 bp = Blueprint('parties', __name__)
 
 
-@bp.route('/parties/fear-and-greed-index', methods=['GET'])
-def fear_and_greed_index():
-    response = requests.get(url='https://api.alternative.me/fng')
-    return dict(response.json())
+@bp.route('/parties/cfgi', methods=['GET'])
+def cfgi():
+    response = requests.get(
+        url='{}parties/cfgi'.format(
+            current_app.config['SERVER_API_BASE_URL']
+        ),
+    )
+    return response.json(), response.status_code
