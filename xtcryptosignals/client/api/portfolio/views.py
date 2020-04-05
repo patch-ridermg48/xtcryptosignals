@@ -51,18 +51,18 @@ def context_processor():
     )
 
 
-@bp.route("/transactions/portfolio", methods=["GET"])
+@bp.route("/portfolio", methods=["GET"])
 @login_required
-def transactions():
+def index():
     return render_template(
-        template_name_or_list="txs-portfolio.html",
+        template_name_or_list="portfolio.html",
         frequency=g.HISTORY_FREQUENCY[0],
     )
 
 
-@bp.route("/portfolio", methods=["GET"])
+@bp.route("/portfolio/list", methods=["GET"])
 @login_required
-def index():
+def _list():
     response = requests.get(
         url="{}portfolio".format(current_app.config["SERVER_API_BASE_URL"]),
         headers=dict(Authorization=current_user.id),
